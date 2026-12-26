@@ -47,15 +47,17 @@ au signal HW_DR doit utiliser `GPIO_ACTIVE_HIGH`.
 
 ## Utilisation
 
-Les mouvements du doigt produisent du défilement vertical et horizontal sur
-toutes les couches existantes. Le facteur initial est `1/16`, avec accumulation
-des fractions pour conserver les petits mouvements.
+Par défaut, les mouvements du doigt déplacent le curseur à vitesse `1/1`,
+avec X et Y permutés, puis les sens horizontal et vertical inversés pour
+correspondre au montage du GlidePoint.
 La droite transmet les deltas X/Y bruts par `zmk,input-split` (identifiant 0) ;
 le listener gauche applique les processeurs selon la couche active.
 
 Maintenir la touche de pouce gauche la plus extérieure (position logique 30,
-auparavant `&none`) active la nouvelle couche **POINTER**, index 4.
-Le Cirque déplace alors le curseur à vitesse `1/1`. Relâcher restaure le scroll.
+auparavant `&none`) active la couche **POINTER**, index 4, qui passe le
+GlidePoint en défilement vertical et horizontal. Le facteur est `1/16`, avec
+accumulation des fractions pour conserver les petits mouvements.
+Relâcher restaure le déplacement du curseur.
 Sur cette couche, les quatre pouces intérieurs donnent MB2, MB1, MB4 et MB5.
 Les autres touches et les encodeurs reprennent leurs actions de base.
 Le mode FUNCTION existant conserve ses déplacements souris et ses clics.
@@ -110,9 +112,10 @@ Des avertissements de dépréciation demeurent pour `config/boards`, les anciens
 Les validations ci-dessus sont logicielles ; aucun essai sur le clavier réel
 n'a été effectué.
 
-Vérifier les touches, combos, encodeurs et profils Bluetooth, puis le scroll
-sur les deux axes, POINTER et les boutons maintenus pendant un déplacement.
-Confirmer le retour au scroll au relâchement, les sens des axes, la reconnexion
+Vérifier les touches, combos, encodeurs et profils Bluetooth, puis le curseur
+par défaut, le scroll sur les deux axes lorsque POINTER est active et les
+boutons maintenus pendant un déplacement.
+Confirmer le retour au curseur au relâchement, les sens des axes, la reconnexion
 BLE après redémarrage du périphérique, puis l'endormissement et le réveil par
 une touche après 15 minutes. Ajuster orientation et sens de défilement selon
 l'installation mécanique et les réglages du système hôte.
