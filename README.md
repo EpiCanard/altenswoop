@@ -53,11 +53,12 @@ correspondre au montage du GlidePoint.
 La droite transmet les deltas X/Y bruts par `zmk,input-split` (identifiant 0) ;
 le listener gauche applique les processeurs selon la couche active.
 
-Maintenir la touche de pouce gauche la plus extérieure (position logique 30,
-auparavant `&none`) active la couche **POINTER**, index 4, qui passe le
-GlidePoint en défilement vertical et horizontal. Le facteur est `1/16`, avec
-accumulation des fractions pour conserver les petits mouvements.
-Relâcher restaure le déplacement du curseur.
+Un appui court sur **G** saisit la lettre ; un maintien de **G** au-delà de
+200 ms active la couche **POINTER**, index 4, qui passe le GlidePoint en
+défilement vertical et horizontal. Le facteur est `1/16`, avec accumulation
+des fractions pour conserver les petits mouvements.
+Relâcher G restaure le déplacement du curseur. L'ancienne touche d'activation
+sur le pouce gauche extérieur (position logique 30) redevient inutilisée.
 Sur cette couche, les quatre pouces intérieurs donnent MB2, MB1, MB4 et MB5.
 Les autres touches et les encodeurs reprennent leurs actions de base.
 Le mode FUNCTION existant conserve ses déplacements souris et ses clics.
@@ -99,7 +100,7 @@ l'intégration Cirque (gauche/droite) et de `settings_reset` ont réussi.
 Pour les firmwares Cirque : gauche 249420 octets de flash / 61108 octets de RAM ;
 droite 198352 octets de flash / 38824 octets de RAM.
 Les devicetrees générés ont été comparés : les bindings des couches 0–3
-(sauf position 30 de Base), leurs encodeurs, la matrice, les combos et macros
+(sauf G et position 30 de Base), leurs encodeurs, la matrice, les combos et macros
 restent identiques. Les options BLE, veille et input-split sont actives.
 Le binding résolu est `cirque,pinnacle-i2c.yaml`, DR correspond à GPIO0.08
 actif haut, et le listener est activé uniquement sur la centrale.
@@ -113,9 +114,9 @@ Les validations ci-dessus sont logicielles ; aucun essai sur le clavier réel
 n'a été effectué.
 
 Vérifier les touches, combos, encodeurs et profils Bluetooth, puis le curseur
-par défaut, le scroll sur les deux axes lorsque POINTER est active et les
+par défaut, G sur appui court, le scroll sur les deux axes en maintenant G et les
 boutons maintenus pendant un déplacement.
-Confirmer le retour au curseur au relâchement, les sens des axes, la reconnexion
+Confirmer le retour au curseur au relâchement de G, les sens des axes, la reconnexion
 BLE après redémarrage du périphérique, puis l'endormissement et le réveil par
 une touche après 15 minutes. Ajuster orientation et sens de défilement selon
 l'installation mécanique et les réglages du système hôte.

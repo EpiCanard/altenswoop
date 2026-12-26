@@ -496,9 +496,9 @@
             label = "Base";
             bindings = <
 &kp FR_Q        &kp FR_W       &kp FR_E       &kp FR_R    &kp FR_T    &kp FR_Y     &kp FR_U    &kp FR_I       &kp FR_O       &mt LEFT_CONTROL FR_P
-&mt LSHFT FR_A  &mt LGUI FR_S  &mt LALT FR_D  &lt 2 FR_F  &kp FR_G    &M_COLON     &lt 2 FR_H  &mt LALT FR_J  &mt LGUI FR_K  &mt LSHFT FR_L
+&mt LSHFT FR_A  &mt LGUI FR_S  &mt LALT FR_D  &lt 2 FR_F  &lt POINTER FR_G  &M_COLON     &lt 2 FR_H  &mt LALT FR_J  &mt LGUI FR_K  &mt LSHFT FR_L
 &mt LCTRL FR_Z  &kp FR_X       &kp FR_C       &lt 3 FR_V  &M_GUI_B    &kp FR_N     &kp FR_M    &M_COMMA       &M_DOT         &M_SLASH
-                               &mo POINTER    &lt 1 ESC   &M_SPACE    &lt 1 ENTER  &M_BSPACE   &none
+                               &none          &lt 1 ESC   &M_SPACE    &lt 1 ENTER  &M_BSPACE   &none
             >;
 
             sensor-bindings =
