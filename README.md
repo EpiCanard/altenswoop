@@ -47,17 +47,18 @@ au signal HW_DR doit utiliser `GPIO_ACTIVE_HIGH`.
 
 ## Utilisation
 
-Par défaut, les mouvements du doigt déplacent le curseur à vitesse `1/1`,
-avec X et Y permutés, puis les sens horizontal et vertical inversés pour
-correspondre au montage du GlidePoint.
+Par défaut, les mouvements du doigt produisent du défilement vertical et
+horizontal. Les axes X/Y sont permutés avant la conversion en scroll.
+Le facteur est `1/16`, avec accumulation des fractions pour conserver les
+petits mouvements.
 La droite transmet les deltas X/Y bruts par `zmk,input-split` (identifiant 0) ;
 le listener gauche applique les processeurs selon la couche active.
 
 Un appui court sur **G** saisit la lettre ; un maintien de **G** au-delà de
 200 ms active la couche **POINTER**, index 4, qui passe le GlidePoint en
-défilement vertical et horizontal. Le facteur est `1/16`, avec accumulation
-des fractions pour conserver les petits mouvements.
-Relâcher G restaure le déplacement du curseur. L'ancienne touche d'activation
+déplacement du curseur à vitesse `1/1`, avec X et Y permutés puis les sens
+horizontal et vertical inversés pour correspondre au montage du GlidePoint.
+Relâcher G restaure le scroll. L'ancienne touche d'activation
 sur le pouce gauche extérieur (position logique 30) redevient inutilisée.
 Sur cette couche, les quatre pouces intérieurs donnent MB2, MB1, MB4 et MB5.
 Les autres touches et les encodeurs reprennent leurs actions de base.
@@ -113,10 +114,11 @@ Des avertissements de dépréciation demeurent pour `config/boards`, les anciens
 Les validations ci-dessus sont logicielles ; aucun essai sur le clavier réel
 n'a été effectué.
 
-Vérifier les touches, combos, encodeurs et profils Bluetooth, puis le curseur
-par défaut, G sur appui court, le scroll sur les deux axes en maintenant G et les
-boutons maintenus pendant un déplacement.
-Confirmer le retour au curseur au relâchement de G, les sens des axes, la reconnexion
+Vérifier les touches, combos, encodeurs et profils Bluetooth, puis le scroll
+par défaut sur les deux axes, G sur appui court et le curseur en maintenant G.
+Tester aussi les clics et les boutons maintenus pendant un déplacement sur
+la couche 4.
+Confirmer le retour au scroll au relâchement de G, les sens des axes, la reconnexion
 BLE après redémarrage du périphérique, puis l'endormissement et le réveil par
 une touche après 15 minutes. Ajuster orientation et sens de défilement selon
 l'installation mécanique et les réglages du système hôte.
