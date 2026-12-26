@@ -10,6 +10,20 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
+#include <input/processors.dtsi>
+
+#define POINTER 4
+
+&glidepoint_listener {
+    /* One-finger motion scrolls on both axes, with fractional accumulation. */
+    input-processors = <&zip_xy_scaler 1 16>, <&zip_xy_to_scroll_mapper>;
+
+    pointer {
+        layers = <POINTER>;
+        /* Overrides the default processors: keep relative X/Y for the cursor. */
+        input-processors = <&zip_xy_scaler 1 1>;
+    };
+};
 
 #define ENCODER_SCROLL_VAL 80
 #define ZMK_MOUSE_FAST_MOVE_VAL 1200
@@ -483,7 +497,7 @@
 &kp FR_Q        &kp FR_W       &kp FR_E       &kp FR_R    &kp FR_T    &kp FR_Y     &kp FR_U    &kp FR_I       &kp FR_O       &mt LEFT_CONTROL FR_P
 &mt LSHFT FR_A  &mt LGUI FR_S  &mt LALT FR_D  &lt 2 FR_F  &kp FR_G    &M_COLON     &lt 2 FR_H  &mt LALT FR_J  &mt LGUI FR_K  &mt LSHFT FR_L
 &mt LCTRL FR_Z  &kp FR_X       &kp FR_C       &lt 3 FR_V  &M_GUI_B    &kp FR_N     &kp FR_M    &M_COMMA       &M_DOT         &M_SLASH
-                               &none          &lt 1 ESC   &M_SPACE    &lt 1 ENTER  &M_BSPACE   &none
+                               &mo POINTER    &lt 1 ESC   &M_SPACE    &lt 1 ENTER  &M_BSPACE   &none
             >;
 
             sensor-bindings =
@@ -528,5 +542,17 @@
             label = "NUM";
             sensor-bindings = <&inc_dec_kp HOME END>, <&S_BT>;
         };
+
+        pointer {
+            display-name = "POINTER";
+            bindings = <
+&trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans
+                     &trans &mkp MB2 &mkp MB1    &mkp MB4 &mkp MB5 &trans
+            >;
+            sensor-bindings = <&inc_dec_kp TAB LS(TAB)>, <&inc_dec_kp LG(FR_L) LG(FR_H)>;
+        };
+
     };
 };

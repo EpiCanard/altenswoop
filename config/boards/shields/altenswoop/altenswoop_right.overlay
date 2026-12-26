@@ -24,3 +24,29 @@
 &right_encoder {
 	status = "okay";
 };
+
+/* Free TRRS DATA / P0.08 (UART RX) for the Cirque data-ready signal. */
+&pro_micro_serial {
+    status = "disabled";
+};
+
+/* nice!nano V2 pinctrl: SDA P0.17, SCL P0.20, including sleep state. */
+&pro_micro_i2c {
+    status = "okay";
+    clock-frequency = <100000>;
+
+    glidepoint: trackpad@2a {
+        compatible = "cirque,pinnacle";
+        reg = <0x2a>;
+        status = "okay";
+        /* HW_DR is active HIGH: Cirque GT-AN-090620, section 3.2.1. */
+        data-ready-gpios = <&pro_micro 0 GPIO_ACTIVE_HIGH>;
+        data-mode = "relative";
+        sensitivity = "2x";
+        sleep-mode-enable;
+    };
+};
+
+&glidepoint_split {
+    device = <&glidepoint>;
+};
