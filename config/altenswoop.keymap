@@ -14,10 +14,18 @@
 #include <input/processors.dtsi>
 
 #define POINTER 4
+#define POINTER_SPEED_MOD 5
+#define POINTER_FAST 6
 
 &glidepoint_listener {
     /* Scroll by default, swapping axes before mapping motion to scroll. */
     input-processors = <&zip_xy_swap_mapper>, <&zip_xy_scaler 1 16>, <&zip_xy_to_scroll_mapper>;
+
+    pointer_fast {
+        layers = <POINTER_FAST>;
+        /* This override must precede POINTER when both layers are active. */
+        input-processors = <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>, <&zip_xy_scaler 2 1>;
+    };
 
     pointer {
         layers = <POINTER>;
@@ -40,6 +48,16 @@
 };
 
 / {
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        pointer_fast {
+            /* Releasing G restores scroll even if F is still held. */
+            if-layers = <POINTER POINTER_SPEED_MOD>;
+            then-layer = <POINTER_FAST>;
+        };
+    };
+
     behaviors {
         tab_esc_ctrl: tab_esc_ctrl {
             compatible = "zmk,behavior-tap-dance";
@@ -548,11 +566,31 @@
             display-name = "POINTER";
             bindings = <
 &trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans
-&trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans
+&trans &trans &trans &mo POINTER_SPEED_MOD &trans    &trans &trans &trans &trans &trans
 &trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans
                      &trans &mkp MB2 &mkp MB1    &mkp MB4 &mkp MB5 &trans
             >;
             sensor-bindings = <&inc_dec_kp TAB LS(TAB)>, <&inc_dec_kp LG(FR_L) LG(FR_H)>;
+        };
+
+        pointer_speed_mod {
+            display-name = "POINTER SPEED";
+            bindings = <
+&trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans
+                     &trans &trans &trans    &trans &trans &trans
+            >;
+        };
+
+        pointer_fast {
+            display-name = "POINTER FAST";
+            bindings = <
+&trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans
+                     &trans &trans &trans    &trans &trans &trans
+            >;
         };
 
     };

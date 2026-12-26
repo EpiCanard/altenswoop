@@ -61,7 +61,13 @@ horizontal et vertical inversés pour correspondre au montage du GlidePoint.
 Relâcher G restaure le scroll. L'ancienne touche d'activation
 sur le pouce gauche extérieur (position logique 30) redevient inutilisée.
 Sur cette couche, les quatre pouces intérieurs donnent MB2, MB1, MB4 et MB5.
-Les autres touches et les encodeurs reprennent leurs actions de base.
+Maintenir **F**, immédiatement à gauche de G, double la vitesse du curseur
+(`2/1`) ; relâcher F rétablit la vitesse normale (`1/1`). Ce raccourci est
+disponible uniquement sur la couche 4 : F conserve sa fonction habituelle
+ailleurs. Relâcher G restaure le scroll même si F est encore maintenu.
+Les deux couches internes ajoutées pour ce réglage sont transparentes, y
+compris pour les clics ; les encodeurs restent ceux de la couche sous-jacente.
+Les autres touches reprennent leurs actions de base.
 Le mode FUNCTION existant conserve ses déplacements souris et ses clics.
 Les facteurs se règlent dans `config/altenswoop.keymap`, sur `glidepoint_listener`.
 
@@ -117,7 +123,9 @@ n'a été effectué.
 Vérifier les touches, combos, encodeurs et profils Bluetooth, puis le scroll
 par défaut sur les deux axes, G sur appui court et le curseur en maintenant G.
 Tester aussi les clics et les boutons maintenus pendant un déplacement sur
-la couche 4.
+la couche 4, puis le passage à la vitesse ×2 en maintenant F. Vérifier les
+deux ordres de relâchement : F puis G (vitesse normale puis scroll), et G
+puis F (retour immédiat au scroll, sans accélération du défilement).
 Confirmer le retour au scroll au relâchement de G, les sens des axes, la reconnexion
 BLE après redémarrage du périphérique, puis l'endormissement et le réveil par
 une touche après 15 minutes. Ajuster orientation et sens de défilement selon
